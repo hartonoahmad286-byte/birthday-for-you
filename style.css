@@ -1,0 +1,226 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Quicksand:wght@400;500;600;700&display=swap');
+
+:root {
+  --pink: #d96d9b;
+  --pink-dark: #bd527f;
+  --pink-light: #f9dce8;
+  --cream: #fff4e5;
+  --green: #728b43;
+  --green-dark: #536b32;
+  --green-light: #9caf68;
+  --ink: #53643b;
+}
+* { box-sizing: border-box; }
+html { min-height: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--cream);
+  font-family: 'Quicksand', sans-serif;
+  background: var(--pink);
+}
+button { font: inherit; cursor: pointer; }
+button:focus-visible { outline: 3px solid white; outline-offset: 5px; }
+.hidden { display: none !important; }
+
+.page {
+  min-height: 100svh;
+  width: 100%;
+  padding: 76px 22px 35px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+.opening, .notes-page { background: var(--pink); }
+.letter-page { background: var(--green); }
+
+.music-control { position: fixed; z-index: 10; top: 16px; right: 16px; }
+.music-button {
+  display: flex; align-items: center; gap: 8px;
+  padding: 9px 14px; border: 1px solid #ffffff80;
+  border-radius: 30px; color: white; background: #8b3d6455;
+  font-size: 11px; font-weight: 700; letter-spacing: .5px;
+  backdrop-filter: blur(8px);
+}
+#musicIcon { font-size: 17px; }
+.script {
+  margin: 0;
+  font-family: 'DM Serif Display', serif;
+  font-style: italic;
+  font-size: clamp(22px, 5vw, 31px);
+}
+.intro-copy h1 {
+  margin: -2px 0 8px;
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(43px, 10vw, 68px);
+  font-weight: 400;
+  line-height: .98;
+}
+.intro-copy h1 span { color: #ffe6b8; }
+.small-copy { font-size: 11px; letter-spacing: 2px; opacity: .9; }
+.envelope-wrap {
+  position: relative; width: min(280px, 76vw); height: 190px;
+  margin: 35px 0 12px; border: 0; background: transparent;
+  transition: transform .25s;
+}
+.envelope-wrap:hover { transform: translateY(-5px) rotate(-1deg); }
+.envelope-shadow {
+  position: absolute; width: 90%; height: 28px; left: 5%; bottom: 0;
+  border-radius: 50%; background: #71364f55; filter: blur(12px);
+}
+.envelope {
+  position: absolute; inset: 8px 0 14px;
+  display: block; filter: drop-shadow(0 12px 12px #6f345344);
+}
+.envelope-back, .envelope-front, .envelope-flap {
+  position: absolute; inset: 0; border-radius: 7px;
+}
+.envelope-back { background: var(--green-dark); }
+.letter-peek {
+  position: absolute; z-index: 1; left: 13%; top: -15px;
+  width: 74%; height: 145px; padding-top: 28px;
+  color: var(--green-dark); background: #fff4df;
+  font-family: 'DM Serif Display', serif; font-style: italic;
+  font-size: 17px; transition: transform .7s ease;
+}
+.envelope-front {
+  z-index: 2; background: var(--green);
+  clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+}
+.envelope-flap {
+  z-index: 3; background: var(--green-light);
+  clip-path: polygon(0 0, 100% 0, 50% 59%);
+  transform-origin: top; transition: transform .65s ease;
+}
+.seal {
+  position: absolute; z-index: 4; left: 50%; top: 52%;
+  transform: translate(-50%, -50%);
+  width: 37px; height: 37px; display: grid; place-items: center;
+  border-radius: 50%; color: white; background: var(--pink-dark);
+  box-shadow: 0 3px 8px #34451f55;
+}
+.envelope-wrap.opened .envelope-flap { transform: rotateX(180deg); }
+.envelope-wrap.opened .letter-peek { transform: translateY(-58px); }
+.tap-hint { margin-top: 16px; font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase; }
+.decor { position: absolute; color: #ffe8ef99; pointer-events: none; }
+.decor-one { top: 18%; left: 12%; font-size: 32px; }
+.decor-two { right: 12%; top: 27%; font-size: 37px; }
+.decor-three { bottom: 13%; left: 19%; font-size: 27px; }
+
+.letter-heading .script { font-size: 22px; }
+.letter-heading h2 {
+  margin: 12px 0 8px; color: #fff0d6;
+  font-family: 'DM Serif Display', serif;
+  font-weight: 400; font-size: clamp(48px, 12vw, 78px);
+  letter-spacing: 4px; line-height: .88;
+}
+.letter-heading h2 span { font-style: italic; }
+.tiny-stars { margin: 16px 0 20px; color: #f7d8a6; }
+.birthday-card {
+  width: min(560px, 100%); padding: 25px 25px 22px;
+  border: 1px solid #fff0d777; border-radius: 5px;
+  color: #f9f2df; background: #4e672f55;
+  text-align: left; font-size: 13px; line-height: 1.85;
+  box-shadow: 0 12px 25px #34451f22;
+}
+.card-kicker {
+  margin: 0 0 18px; text-align: center;
+  font-size: 9px; letter-spacing: 2.4px; font-weight: 700;
+}
+.birthday-card p:nth-child(2) {
+  font-family: 'DM Serif Display', serif; font-size: 22px;
+  text-align: center; margin: 0 0 12px;
+}
+.letter-sign { margin: 20px 0 0; text-align: right; }
+.letter-sign span {
+  display: block; font-family: 'DM Serif Display', serif;
+  font-style: italic; font-size: 17px;
+}
+.pill-button {
+  margin-top: 22px; padding: 12px 23px;
+  border: 0; border-radius: 30px; color: var(--green-dark);
+  background: var(--cream); font-size: 12px; font-weight: 700;
+  box-shadow: 0 6px 16px #392e2522; transition: transform .2s;
+}
+.pill-button:hover { transform: translateY(-2px); }
+.pill-button span { margin-left: 5px; color: var(--pink-dark); }
+.text-button {
+  margin-top: 13px; padding: 7px 12px; border: 0;
+  color: #fff4e5; background: transparent; font-size: 11px;
+}
+.notes-heading h2 {
+  margin: 5px 0; font-family: 'DM Serif Display', serif;
+  font-size: clamp(39px, 9vw, 55px); font-weight: 400;
+}
+.notes-heading > p:last-child { font-size: 11px; letter-spacing: .5px; }
+.bottle {
+  position: relative; width: 170px; height: 255px;
+  margin: 20px 0 0; border: 0; background: transparent;
+  transition: transform .25s;
+}
+.bottle:hover { transform: rotate(3deg) scale(1.03); }
+.bottle-neck {
+  position: absolute; z-index: 1; top: 18px; left: 61px;
+  width: 48px; height: 54px; border: 4px solid #fff0e5aa;
+  border-bottom: 0; border-radius: 12px 12px 0 0;
+  background: #fff1ed33;
+}
+.bottle-cap {
+  position: absolute; z-index: 2; top: 5px; left: 57px;
+  width: 56px; height: 24px; border-radius: 5px;
+  background: var(--green-dark); box-shadow: inset 0 4px #a3b875;
+}
+.bottle-body {
+  position: absolute; top: 62px; left: 14px;
+  width: 142px; height: 178px; overflow: hidden;
+  border: 4px solid #fff0e5aa; border-radius: 37px 37px 28px 28px;
+  background: #fff0e544; box-shadow: inset 9px 0 15px #fff8;
+}
+.rolled-note {
+  position: absolute; display: grid; place-items: center;
+  width: 34px; height: 43px; border-radius: 4px;
+  color: var(--pink-dark); background: #fff1dc;
+  font-size: 17px; box-shadow: 0 3px 5px #6c365522;
+}
+.note-a { left: 23px; top: 78px; transform: rotate(-15deg); }
+.note-b { left: 62px; top: 89px; transform: rotate(12deg); }
+.note-c { left: 83px; top: 52px; transform: rotate(-8deg); }
+.bottle-shine {
+  position: absolute; top: 20px; left: 13px; width: 8px; height: 120px;
+  border-radius: 10px; background: #ffffff55;
+}
+.notes-footer { margin-top: 22px; font-family: 'DM Serif Display', serif; font-style: italic; font-size: 14px; }
+
+.modal {
+  position: fixed; z-index: 20; inset: 0; padding: 20px;
+  display: grid; place-items: center; background: #34202dcc;
+}
+.modal-card {
+  position: relative; width: min(370px, 100%);
+  padding: 38px 27px 28px; border-radius: 9px;
+  color: var(--green-dark); background: #fff3e6;
+  box-shadow: 0 18px 55px #0003; text-align: center;
+}
+.close-button {
+  position: absolute; top: 8px; right: 13px;
+  border: 0; color: var(--green-dark); background: transparent;
+  font-size: 27px;
+}
+.modal-decoration { display: block; color: var(--pink); font-size: 30px; margin-bottom: 12px; }
+.modal-card .card-kicker { margin-bottom: 15px; }
+.note-message {
+  min-height: 82px; display: grid; place-items: center;
+  margin: 0; font-family: 'DM Serif Display', serif;
+  font-size: 23px; line-height: 1.45;
+}
+.modal-card .pill-button { color: white; background: var(--green); }
+
+@media (max-width: 480px) {
+  .page { padding-left: 19px; padding-right: 19px; }
+  .birthday-card { padding: 21px 19px; font-size: 12px; }
+  .letter-heading h2 { font-size: 54px; }
+}

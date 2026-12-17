@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#d96d9b">
+  <title>A Little Something For You</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="music-control">
+    <button id="musicButton" class="music-button" aria-label="Nyalakan musik">
+      <span id="musicIcon">♫</span>
+      <span id="musicLabel">Play music</span>
+    </button>
+  </div>
+
+  <main>
+    <!-- PAGE 1: ENVELOPE -->
+    <section id="page-opening" class="page opening">
+      <div class="intro-copy">
+        <p class="script">i have something</p>
+        <h1>for you<span>.</span></h1>
+        <p class="small-copy">a little surprise, made with love</p>
+      </div>
+
+      <button id="envelopeButton" class="envelope-wrap" aria-label="Buka amplop">
+        <span class="envelope-shadow"></span>
+        <span class="envelope">
+          <span class="envelope-back"></span>
+          <span class="letter-peek">a letter for you</span>
+          <span class="envelope-front"></span>
+          <span class="envelope-flap"></span>
+          <span class="seal">♥</span>
+        </span>
+      </button>
+      <p class="tap-hint">tap the envelope to open</p>
+      <span class="decor decor-one">✿</span>
+      <span class="decor decor-two">♡</span>
+      <span class="decor decor-three">✧</span>
+    </section>
+
+    <!-- PAGE 2: BIRTHDAY LETTER -->
+    <section id="page-letter" class="page letter-page hidden">
+      <div class="letter-heading">
+        <p class="script">today is all about you</p>
+        <h2>HAPPY<br><span>BIRTHDAY</span></h2>
+        <div class="tiny-stars">✦　♡　✦</div>
+      </div>
+
+      <article class="birthday-card">
+        <p class="card-kicker">A LITTLE LETTER FOR YOU</p>
+        <p>Happy birthday!</p>
+        <p>
+          Selamat ulang tahun sayangg,di hari spesialmu ini, aku berharap semoga banyak hal baik
+          datang menghampirimu. Semoga kamu selalu diberi kesehatan,
+          kebahagiaan, dan kekuatan untuk mengejar semua impianmu.
+        </p>
+        <p>
+          Terima kasih sudah menjadi seseorang yang berarti, karena telah membawa
+          banyak kebahagiaan di hidupku.
+          Kamu pantas mendapatkan
+          banyak hal baik.
+        </p>
+        <p class="letter-sign">with love, <span>someone who cares ♡</span></p>
+      </article>
+
+      <button id="toNotesButton" class="pill-button">open little notes <span>♡</span></button>
+      <button id="backOpeningButton" class="text-button">← back</button>
+    </section>
+
+    <!-- PAGE 3: LITTLE NOTES -->
+    <section id="page-notes" class="page notes-page hidden">
+      <div class="notes-heading">
+        <p class="script">tiny words, big meaning</p>
+        <h2>Little Notes</h2>
+        <p>tap the bottle and get a little message</p>
+      </div>
+
+      <button id="bottleButton" class="bottle" aria-label="Ambil pesan dari botol">
+        <span class="bottle-neck"></span>
+        <span class="bottle-cap"></span>
+        <span class="bottle-body">
+          <span class="rolled-note note-a">♥</span>
+          <span class="rolled-note note-b">♡</span>
+          <span class="rolled-note note-c">♥</span>
+          <span class="bottle-shine"></span>
+        </span>
+      </button>
+
+      <button id="takeNoteButton" class="pill-button">take a note <span>✧</span></button>
+      <button id="backLetterButton" class="text-button">← back to the letter</button>
+      <span class="notes-footer">made especially for you ♡</span>
+    </section>
+  </main>
+
+  <!-- NOTE POPUP -->
+  <div id="noteModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="noteTitle">
+    <div class="modal-card">
+      <button id="closeModalButton" class="close-button" aria-label="Tutup">×</button>
+      <span class="modal-decoration">♡</span>
+      <p id="noteTitle" class="card-kicker">A LITTLE NOTE FOR YOU</p>
+      <p id="noteMessage" class="note-message"></p>
+      <button id="anotherNoteButton" class="pill-button">another note ↻</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
